@@ -1,0 +1,33 @@
+<h1>Welcome to hotel {{ Hotelname }}</h1>
+
+<div [innerText]="NumberofRooms"></div>
+
+<div [hidden]="Hiderooms">
+    <div [innerText]="NumberofRooms"></div>
+</div>
+
+{{ rooms?.availableRooms ?? "No data" }}
+    
+
+
+<div>
+    {{selectedRoom | json}}
+
+</div>
+<button  (click)="Addrooms()">Add Data</button>
+
+<div *ngIf="rooms$"  >
+    
+    <app-roomlist [rooms]="rooms$ | async" (selectedRoom)="selectroom($event)" [title]=title></app-roomlist>
+</div>
+
+
+<button (click)="roomsinfo()">Toggle</button>
+
+<button (click)="editRoom()">Edit room</button>
+
+<button (click)="deleteRooms()">Delete room</button>
+
+
+
+<h1>{{ totalBytes }} bytes downloaded </h1>
